@@ -1,0 +1,4 @@
+# Installs the guard as a profile-wide row; the row loads this package's plugin.
+- insert:
+    - id: shell-discipline
+      name: 'dsh-shell-discipline'
