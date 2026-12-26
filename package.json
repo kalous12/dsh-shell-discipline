@@ -1,7 +1,6 @@
 {
   "name": "dsh-shell-discipline",
   "version": "0.1.0",
-  "private": false,
   "type": "module",
   "description": "Windows-first shell discipline for DeepSeek Harness: reject PowerShell file listing/search/read and redirect to the native grep/glob/read tools.",
   "keywords": [
@@ -37,6 +36,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/placeholder/dsh-shell-discipline"
+    "url": "https://github.com/REPLACE-ME/dsh-shell-discipline"
   }
 }
