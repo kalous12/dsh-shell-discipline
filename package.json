@@ -1,8 +1,8 @@
 {
   "name": "dsh-shell-discipline",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "description": "Windows-first shell discipline for DeepSeek Harness: reject PowerShell file listing/search/read and redirect to the native grep/glob/read tools.",
+  "description": "Windows-first shell discipline for DeepSeek Harness: reject PowerShell file listing/search/read, redirect to the native grep/glob/read tools, and prompt batching of independent calls.",
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -21,6 +21,7 @@
     "index.mjs",
     "cordis.patch.yml",
     "README.md",
+    "COMPATIBILITY.md",
     "LICENSE"
   ],
   "engines": {

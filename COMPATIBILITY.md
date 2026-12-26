@@ -6,13 +6,14 @@ Checked on 2026-12-26.
 |---|---|
 | DSH | 0.3.0-rc.5 (Desktop, Windows 11) |
 | Shell | PowerShell 7.7.1 at `C:\Program Files\PowerShell\7\pwsh.exe` |
-| Plugin | `dsh-shell-discipline@0.1.0`, host-only bundle |
+| Plugin | `dsh-shell-discipline@0.2.0`, host-only bundle |
 
 ## What was verified
 
 1. `npm test` passes the deny/allow matrix (PowerShell file listing, search,
    read, and `findstr`/`rg`/`grep`/`ls`/`dir` denied; `git`, `git grep`,
-   `python`, `cmake`, `Get-Process` allowed).
+   `python`, `cmake`, `Get-Process` allowed), plus the batching section
+   registration and its `batchPrompt: false` toggle.
 2. Installed into a live Desktop profile: the row is active and a `pwsh`
    `Get-ChildItem` call is rejected with the redirect message, while
    `git status` and `git grep` succeed.

@@ -1,9 +1,10 @@
 # dsh-shell-discipline
 
 Windows-first shell discipline for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).
-It rejects PowerShell commands that list, search, or read files, and points the
-model at the native `grep` / `glob` / `read` tools instead. The shell stays for
-builds, tests, git, and device work.
+It rejects PowerShell commands that list, search, or read files, points the
+model at the native `grep` / `glob` / `read` tools, and asks it to batch
+independent calls in one response. The shell stays for builds, tests, git, and
+device work.
 
 ## Why
 
@@ -29,6 +30,35 @@ model, and it never blocks `git` / `python` / `cmake` style workloads.
 
 A denied call returns a normal tool error telling the model which native tool
 to use. It does not fail the turn.
+
+## Batching prompt
+
+When a system-prompt service is present, the plugin adds one section
+(`shell-discipline:batch`, order 3200):
+
+> Batch independent tool calls: when several calls are ready and their
+> arguments do not depend on the others' results, put them in one response
+> (2-4 typical). Native reads and searches execute concurrently; shell
+> commands stay serial, so merge shell work into one call.
+
+This is guidance only. Whether calls actually run concurrently is decided by
+the Host's tool scheduler (`maxParallelToolCalls`, default 10); cite the rule
+as the reason to emit a batch, not a guarantee of parallelism.
+
+## Configuration
+
+```yaml
+- id: shell-discipline
+  name: dsh-shell-discipline
+  config:
+    batchPrompt: false   # keep the guard, drop the batching prompt
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `batchPrompt` | `true` | Register the batching system-prompt section |
+
+The guard itself has no setting; remove or disable the row to stop it.
 
 ## Install
 
@@ -57,8 +87,9 @@ the `pwsh` tool itself is untouched.
 
 - Only the `pwsh` tool is inspected. `bash`, `run_command`, and third-party
   shell tools are left alone.
-- The plugin adds no tools, no prompt tokens, and no model calls.
-- It is a host-only bundle: no client UI, no settings, no storage.
+- Works on any host whose model can call the native `grep`/`glob`/`read`
+  tools; a preset without them would lose its only file access path.
+- Host-only bundle: no client UI, no storage, no extra tools.
 
 ## Development
 
@@ -66,4 +97,5 @@ the `pwsh` tool itself is untouched.
 npm test
 ```
 
-`shouldDeny()` is exported for tests; the Cordis entry is `apply(ctx)`.
+`shouldDeny()` and `apply()` are exported for tests; `apply()` accepts a
+minimal fake context.
