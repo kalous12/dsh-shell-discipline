@@ -32,11 +32,19 @@ to use. It does not fail the turn.
 
 ## Install
 
+From npm (after publishing):
+
 ```sh
 dsh plugin --profile desktop add dsh-shell-discipline
 ```
 
-or from this directory while developing:
+From this repository, pinned to a commit:
+
+```sh
+dsh plugin --profile desktop add "git+https://github.com/kalous12/dsh-shell-discipline#<commit>"
+```
+
+From a local checkout while developing:
 
 ```sh
 dsh plugin --profile desktop add .
