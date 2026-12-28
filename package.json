@@ -1,6 +1,6 @@
 {
   "name": "dsh-shell-discipline",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Windows-first shell discipline for DeepSeek Harness: reject PowerShell file listing/search/read, redirect to the native grep/glob/read tools, and prompt batching of independent calls.",
   "keywords": [
@@ -25,7 +25,7 @@
     "LICENSE"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.1"
+    "dsh": "^0.3.0-rc.1 || ^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {
